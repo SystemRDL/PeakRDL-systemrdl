@@ -1,0 +1,4 @@
+property broadcast {
+    type = ref[];
+    component = reg | regfile;
+};

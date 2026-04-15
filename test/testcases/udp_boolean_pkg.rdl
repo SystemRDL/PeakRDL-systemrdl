@@ -1,0 +1,4 @@
+property buffer_reads {
+    component = reg;
+    type = boolean;
+};
