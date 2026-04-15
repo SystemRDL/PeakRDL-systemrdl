@@ -1,0 +1,32 @@
+addrmap basic {
+
+    reg {
+        default sw = rw;
+        default hw = r;
+        field {} data[31:0] = 0;
+    } reg_a;
+
+    reg {
+        default sw = rw;
+        default hw = r;
+        field { sw = r; } status[31:16];
+        field {} ctrl[15:0];
+    } reg_b;
+
+    reg {
+        default sw = r;
+        default hw = r;
+        field { fieldwidth = 1; } flag[0:0];
+        field {} count[4:1];
+    } reg_c;
+
+    reg {
+        default sw = rw;
+        default hw = r;
+        field { fieldwidth = 8; } byte3[31:24];
+        field { fieldwidth = 8; } byte2[23:16];
+        field { fieldwidth = 8; } byte1[15:8];
+        field { fieldwidth = 8; } byte0[7:0];
+    } reg_d;
+
+};

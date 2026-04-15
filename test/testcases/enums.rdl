@@ -1,0 +1,26 @@
+addrmap enums {
+
+    reg {
+        default sw = rw;
+        default hw = r;
+
+        enum mode_e {
+            DISABLED = 2'h0 {
+                name = "Disabled";
+                desc = "Block is disabled";
+            };
+            ACTIVE   = 2'h1 {
+                name = "Active";
+                desc = "Block is running";
+            };
+            SLEEP    = 2'h2 {
+                name = "Sleep";
+            };
+            RESET    = 2'h3;
+        };
+
+        field { encode = mode_e; } mode[1:0];
+        field {} reserved[31:2];
+    } ctrl;
+
+};
