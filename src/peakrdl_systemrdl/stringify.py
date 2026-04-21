@@ -25,8 +25,10 @@ def stringify_rdl_value(value: Any) -> str:
         return stringify_struct(value)
     elif rdltypes.is_user_enum(value):
         return stringify_user_enum_type(value)
-    elif isinstance(value, (node.Node, rdltypes.PropertyReference)):
-        # TODO: Throw error. not supported
+    elif isinstance(value, node.Node):
+        return stringify_node_ref(value)
+    elif isinstance(value, rdltypes.PropertyReference):
+        # TODO: not supported yet
         raise NotImplementedError
     else:
         # Should never get here
@@ -59,7 +61,7 @@ def stringify_builtin_enum(value: rdltypes.BuiltinEnum) -> str:
 
 
 def stringify_user_enum_member(value: rdltypes.UserEnum) -> str:
-    return "%s::%s" % (kwf(type(value).type_name), kwf(value.name)) # type: ignore
+    return "%s::%s" % (kwf(type(value).type_name), kwf(value.name))
 
 
 def stringify_struct(value: rdltypes.UserStruct) -> str:
@@ -69,3 +71,7 @@ def stringify_struct(value: rdltypes.UserStruct) -> str:
 
 def stringify_user_enum_type(value: rdltypes.UserEnum) -> str:
     return kwf(value.type_name) # type: ignore
+
+
+def stringify_node_ref(value: node.Node) -> str:
+    return value.get_path_segment()

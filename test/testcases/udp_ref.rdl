@@ -1,0 +1,20 @@
+// UDP declarations are in udp_ref_pkg.rdl
+addrmap udp_ref_test {
+
+    reg my_status_reg {
+        field {
+            sw = r;
+            hw = w;
+        } value[31:0];
+    };
+
+    my_status_reg status1;
+    my_status_reg status2;
+    my_status_reg status3;
+
+    status2->buffer_reads = true;
+    status2->rbuffer_trigger = status1;
+    status3->buffer_reads = true;
+    status3->rbuffer_trigger = status1;
+
+};

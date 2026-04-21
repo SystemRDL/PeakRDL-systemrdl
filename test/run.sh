@@ -2,11 +2,22 @@
 
 set -e
 
-this_dir="$( cd "$(dirname "$0")" ; pwd -P )"
-cd $this_dir/../
+cd "$(dirname "$0")"
+
+# Initialize venv
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install test dependencies and package under test
+pip install -r requirements.txt
+pip install -e ".."
 
 # Run lint
-pylint --rcfile $this_dir/pylint.rc src/peakrdl_systemrdl | tee $this_dir/lint.rpt
+pylint --rcfile pylint.rc ../src/peakrdl_systemrdl
 
 # Run static type checking
-mypy src/peakrdl_systemrdl
+mypy ../src/peakrdl_systemrdl
+
+# Run unit tests
+pytest -v

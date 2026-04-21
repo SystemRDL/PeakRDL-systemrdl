@@ -1,0 +1,24 @@
+// UDP declarations are in broadcast_nested_pkg.rdl
+addrmap broadcast_test {
+    addrmap inner_addrmap {
+        regfile subchan_t {
+            reg {
+                default sw = rw;
+                default hw = r;
+                field {} cfg[31:0];
+            } cfg;
+        };
+
+        subchan_t subchans[4];
+
+        subchan_t subchans_br;
+        subchans_br->broadcast = '{
+            subchans[0],
+            subchans[1],
+            subchans[2],
+            subchans[3]
+        };
+    };
+
+    inner_addrmap ch;
+};
