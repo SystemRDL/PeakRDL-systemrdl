@@ -32,6 +32,10 @@ class RDLGenerator(DefinitionGenerator, RDLListener):
         - exclude 'reset' values that are integer
         """
         for prop_name in node.list_properties():
+            # The compiler stores both spellings of these counter properties.
+            # Emit only incrsaturate and incrthreshold.
+            if prop_name in ("saturate", "threshold"):
+                continue
             value = node.get_property(prop_name)
             if prop_name == "reset" and isinstance(value, int):
                 continue
